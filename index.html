@@ -544,9 +544,14 @@
 
       <!-- Penyata Penyewa -->
       <div id="tenant-details" style="display:none;" class="max-w-3xl mx-auto space-y-4 sm:space-y-5 view-enter">
-        <button type="button" onclick="closeTenantDetails()" class="btn btn-ghost w-full sm:w-auto px-4 py-2.5 text-xs">
-          <i class="fa-solid fa-arrow-left"></i> Kembali ke Senarai Bilik
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeTenantDetails()" class="btn btn-ghost px-4 py-2.5 text-xs">
+            <i class="fa-solid fa-arrow-left"></i> Kembali
+          </button>
+          <button type="button" onclick="refreshTenantView(false)" title="Muat Semula Status" class="btn btn-ghost px-3 py-2.5 text-xs">
+            <i class="fa-solid fa-rotate"></i> Muat Semula
+          </button>
+        </div>
 
         <div class="surface p-4 sm:p-6 space-y-4">
           <div class="flex justify-between items-start gap-3">
@@ -3022,6 +3027,26 @@
       }
     }
 
+    // Muat semula penyata penyewa secara senyap (tanpa spinner) supaya status
+    // yang disahkan pemilik terus muncul di portal penyewa.
+    async function refreshTenantView(silent = true) {
+      if (!currentTenantProfile) return;
+      try {
+        const res = await apiGet({
+          action: "verifyTenantAccess",
+          roomId: currentTenantProfile.bilikId,
+          ic: currentTenantProfile.ic
+        });
+        if (res && res.success && res.data) {
+          const detailSec = document.getElementById('tenant-details');
+          const isViewing = detailSec && detailSec.style.display !== 'none';
+          if (isViewing) renderTenantDetails(res.data);
+        }
+      } catch (e) {
+        if (!silent) showToast('Gagal memuat semula status bayaran.', 'error');
+      }
+    }
+
     window.onload = () => {
       checkPwaInstallState();
       setupMonthDropdown();
@@ -3035,6 +3060,17 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       }
+
+      // Auto-refresh status penyewa: bila tab/app kembali aktif & setiap 60 saat.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          refreshTenantView(true);
+          if (authenticatedPassword) loadOwnerData();
+        }
+      });
+      setInterval(() => {
+        if (document.visibilityState === 'visible') refreshTenantView(true);
+      }, 60000);
     };
   </script>
 </body>
