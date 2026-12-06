@@ -1865,6 +1865,19 @@
       const iconMobile = document.getElementById('icon-owner-mobile');
       const bnavOwner = document.getElementById('bnav-owner');
       const bnavOwnerIcon = bnavOwner ? bnavOwner.querySelector('i') : null;
+      const wifiLocked = (!currentTenantProfile && !authenticatedPassword);
+      const btnWifiDesk = document.getElementById('btn-wifi-desktop');
+      const bnavWifi = document.getElementById('bnav-wifi');
+
+      if (btnWifiDesk) {
+        btnWifiDesk.innerHTML = wifiLocked
+          ? '<i class="fa-solid fa-lock mr-1 text-[10px] opacity-60"></i> WiFi'
+          : 'WiFi';
+      }
+      if (bnavWifi) {
+        const wIcon = bnavWifi.querySelector('i');
+        if (wIcon) wIcon.className = wifiLocked ? 'fa-solid fa-lock text-base' : 'fa-solid fa-wifi text-base';
+      }
 
       if (authenticatedPassword) {
         if (iconDesktop) iconDesktop.className = "fa-solid fa-lock-open mr-1.5 text-emerald-600";
@@ -2077,6 +2090,7 @@
         if (res.success) {
           closeModalDirect('modal-tenant-auth');
           renderTenantDetails(res.data);
+          updateSidebarUI();
           showToast('Akses berjaya disahkan!', 'success');
         } else {
           err.innerText = res.message || 'No. IC tidak sepadan!';
@@ -2369,6 +2383,11 @@
     function switchView(view) {
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
         document.activeElement.blur();
+      }
+
+      if (view === 'wifi' && !currentTenantProfile && !authenticatedPassword) {
+        showToast('Sila pilih bilik anda dan masukkan No. IC untuk melihat maklumat WiFi & Safebox.', 'warning');
+        view = 'tenant';
       }
 
       const btnOwnerDesk = document.getElementById('btn-owner-desktop');
