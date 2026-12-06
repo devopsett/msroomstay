@@ -50,7 +50,6 @@
       --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
     }
 
-    /* ---------- Dark mode (toggle dalam sistem, bukan ikut tema telefon) ---------- */
     html.dark {
       --brand: #38bdf8;
       --brand-600: #7dd3fc;
@@ -81,7 +80,6 @@
       color: var(--ink);
     }
 
-    /* Latar belakang gradient lembut untuk menonjolkan kesan kaca (Glassmorphism) */
     body {
       background-image:
         radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.30), transparent 45%),
@@ -133,14 +131,12 @@
     html.dark .skeleton { background: rgba(30, 41, 59, 0.65); }
     html.dark .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
 
-    /* Naik taraf latar inline cerah → gelap */
     html.dark [style*="#f8fafc"], html.dark [style*="#f1f5f9"], html.dark [style*="rgb(248, 250, 252)"] { background-color: rgba(30, 41, 59, 0.55) !important; }
     html.dark [style*="#fffbeb"] { background-color: rgba(245, 158, 11, 0.15) !important; }
     html.dark [style*="#ecfdf5"] { background-color: rgba(16, 185, 129, 0.15) !important; }
     html.dark [style*="#fff1f2"] { background-color: rgba(244, 63, 94, 0.15) !important; }
     html.dark [style*="#e2e8f0"] { border-color: rgba(255, 255, 255, 0.12) !important; }
 
-    /* Pastikan resit rasmi & kotak QR DuitNow sentiasa putih pekat */
     #printable-receipt, #duitnow-qr-card { background: #ffffff !important; color: #0f172a !important; }
     html.dark #printable-receipt .text-slate-900, html.dark #printable-receipt .text-slate-800 { color: #0f172a !important; }
     html.dark #printable-receipt .text-slate-700, html.dark #printable-receipt .text-slate-600 { color: #334155 !important; }
@@ -159,7 +155,6 @@
       .ms-logo-text { -webkit-text-stroke: 1.5px var(--brand); }
     }
 
-    /* ---------- Design system helpers (Glassmorphic) ---------- */
     .app-shell { max-width: 76rem; margin: 0 auto; }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .safe-top { padding-top: env(safe-area-inset-top, 0px); }
@@ -229,7 +224,6 @@
     .stat-card.is-green .stat-icon { background: #ecfdf5; color: #047857; }
     .stat-card.is-rose .stat-icon { background: #fff1f2; color: #be123c; }
 
-    /* Jalur status sisi pada kad bilik */
     .room-card {
       position: relative; overflow: hidden;
       backdrop-filter: blur(14px);
@@ -241,7 +235,6 @@
     .room-card.status-pending::before { background: #f59e0b; }
     .room-card.status-kosong::before { background: #94a3b8; }
 
-    /* Skeleton loader */
     .skeleton { position: relative; overflow: hidden; background: rgba(226, 232, 240, 0.6); border-radius: var(--radius); }
     .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: shimmer 1.3s infinite; }
     @keyframes shimmer { 100% { transform: translateX(100%); } }
@@ -448,7 +441,7 @@
       <span class="text-[10px] mt-1">Bilik</span>
     </button>
     <button type="button" onclick="switchView('wifi')" id="bnav-wifi" class="flex flex-col items-center justify-center w-full py-1 text-slate-400 font-medium transition">
-      <i class="fa-solid fa-circle-info text-base"></i>
+      <i class="fa-solid fa-shield-halved text-base"></i>
       <span class="text-[10px] mt-1">Info</span>
     </button>
     <button type="button" onclick="switchView('guide')" id="bnav-guide" class="flex flex-col items-center justify-center w-full py-1 text-slate-400 font-medium transition">
@@ -663,6 +656,41 @@
                   <span class="text-[10px] text-blue-100/70 uppercase font-bold block">No. Akaun</span>
                   <span class="font-mono font-extrabold text-base text-white tracking-wider block mt-0.5 select-all">13010007157714</span>
                 </div>
+              </div>
+              <button type="button" onclick="copyToClipboard('13010007157714', 'No. Akaun Bank Muamalat')" class="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
+                <i class="fa-regular fa-copy"></i> Salin
+              </button>
+            </div>
+
+            <div id="duitnow-qr-card" class="bg-white p-4 rounded-xl text-slate-900 flex flex-col items-center justify-center text-center space-y-2">
+              <span class="text-[10px] font-extrabold uppercase" style="color: #004ca8;">DuitNow QR</span>
+              <div id="duitnow-qr-box" class="w-32 h-32 sm:w-36 sm:h-36 border border-slate-100 rounded-xl p-1.5 bg-white flex items-center justify-center overflow-hidden"></div>
+              <button type="button" onclick="downloadDuitNowQR()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> Simpan QR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface p-4 sm:p-5">
+          <h4 class="section-title text-sm mb-3">Penyata Bayaran</h4>
+          <div class="table-wrap overflow-x-auto">
+            <table class="data min-w-[360px]">
+              <thead>
+                <tr>
+                  <th>Bulan</th>
+                  <th>Jumlah</th>
+                  <th>Status</th>
+                  <th class="text-right">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="t-bayaran-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 3. TAB INFO RUMAH (ALAMAT, WIFI & SAFEBOX) -->
     <div id="view-wifi" style="display:none;" class="space-y-4 max-w-4xl mx-auto view-enter">
       <div class="space-y-4">
@@ -1449,7 +1477,7 @@
         <i class="fa-solid fa-user-circle w-4 text-center"></i> Penyewa
       </button>
       <button type="button" onclick="closeModalDirect('modal-more'); switchView('wifi')" class="btn btn-ghost w-full justify-start px-3.5 py-3 text-xs">
-        <i class="fa-solid fa-circle-info w-4 text-center"></i> Info Rumah
+        <i class="fa-solid fa-shield-halved w-4 text-center"></i> Info Rumah
       </button>
       <button type="button" onclick="closeModalDirect('modal-more'); switchView('guide')" class="btn btn-ghost w-full justify-start px-3.5 py-3 text-xs">
         <i class="fa-solid fa-book-open w-4 text-center"></i> Panduan
@@ -1530,7 +1558,6 @@
       const canvas = box ? box.querySelector('canvas') : null;
       const generatedImg = box ? box.querySelector('img') : null;
 
-      // Bina kanvas beresolusi tinggi dengan jidar putih (quiet zone) supaya 100% sah diimbas aplikasi bank
       const out = document.createElement('canvas');
       const size = 400;
       const pad = 40;
@@ -1870,7 +1897,7 @@
       }
       if (bnavWifi) {
         const wIcon = bnavWifi.querySelector('i');
-        if (wIcon) wIcon.className = wifiLocked ? 'fa-solid fa-shield-halved text-base' : 'fa-solid fa-circle-info text-base';
+        if (wIcon) wIcon.className = 'fa-solid fa-shield-halved text-base';
       }
 
       if (authenticatedPassword) {
