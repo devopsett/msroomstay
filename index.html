@@ -18,6 +18,7 @@
   <link rel="apple-touch-icon" href="LogoMSRoomstay.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
   <!-- Terapkan tema segera (elak kelipan) sebelum badan dipaparkan -->
@@ -39,84 +40,34 @@
       --brand-100: #d9e7f8;
       --ink: #0f172a;
       --ink-soft: #475569;
-      --line: #e2e8f0;
-      --surface: #ffffff;
-      --app-bg: #f1f5f9;
+      --line: rgba(255, 255, 255, 0.72);
+      --surface: rgba(255, 255, 255, 0.72);
+      --app-bg: #e2e8f0;
       --radius: 16px;
       --radius-sm: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, .08);
-      --shadow-lg: 0 18px 48px rgba(15, 23, 42, .16);
+      --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.18);
     }
 
     /* ---------- Dark mode (toggle dalam sistem, bukan ikut tema telefon) ---------- */
     html.dark {
-      --brand: #2f7fe0;
-      --brand-600: #3f8de8;
-      --brand-700: #8fbcff;
-      --brand-50: #16233a;
-      --brand-100: #22375a;
-      --ink: #eef3fa;
-      --ink-soft: #c3cfdf;
-      --line: #2a3a54;
-      --surface: #131f33;
-      --app-bg: #0b1424;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, .5);
-      --shadow-lg: 0 20px 50px rgba(0, 0, 0, .6);
+      --brand: #38bdf8;
+      --brand-600: #7dd3fc;
+      --brand-700: #bae6fd;
+      --brand-50: rgba(56, 189, 248, 0.14);
+      --brand-100: rgba(56, 189, 248, 0.25);
+      --ink: #f1f5f9;
+      --ink-soft: #cbd5e1;
+      --line: rgba(255, 255, 255, 0.12);
+      --surface: rgba(15, 23, 42, 0.68);
+      --app-bg: #09111e;
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, .45);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, .55);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, .7);
       color-scheme: dark;
     }
-    html.dark, html.dark body { background-color: var(--app-bg) !important; }
-    html.dark body { color: #dbe4f0 !important; }
-    html.dark .surface, html.dark .surface-flat { background: var(--surface); border-color: var(--line); }
-    html.dark header { background: rgba(19, 31, 51, .94) !important; border-color: var(--line) !important; }
-    html.dark .app-bottom-bar { background: rgba(19, 31, 51, .97) !important; border-color: var(--line) !important; }
-    html.dark .section-title { color: var(--ink); }
-    html.dark .stat-label, html.dark .section-sub { color: #9fb0c8; }
-    html.dark .stat-icon { background: #1b2c47; color: #7fb2ea; }
-    html.dark .stat-card.is-amber .stat-icon { background: #3a2c12; color: #f0b429; }
-    html.dark .stat-card.is-green .stat-icon { background: #11362a; color: #34d399; }
-    html.dark .stat-card.is-rose .stat-icon { background: #3d1620; color: #fb7185; }
-    html.dark .field { background: #0e1a2e; border-color: #31456a; color: var(--ink); }
-    html.dark .field::placeholder { color: #6d7f99; }
-    html.dark .btn-ghost { background: #1e2d47; color: #dbe4f0; }
-    html.dark .btn-ghost:hover { background: #27395a; }
-    html.dark .btn-outline { background: #16233a; color: #8fbcff; border-color: #2f4a75; }
-    html.dark .btn-outline:hover { background: #1d2e4b; }
-    html.dark .table-wrap { border-color: var(--line); }
-    html.dark table.data thead th { background: #17253d; color: #9fb0c8; }
-    html.dark table.data tbody td { border-color: #223350; }
-    html.dark .row-hover:hover { background: #1a2740; }
-    html.dark .chip-slate { background: #1e2d47; color: #c3cfdf; border-color: #31456a; }
-    html.dark .chip-blue { background: #16233a; color: #8fbcff; border-color: #2f4a75; }
-    html.dark .chip-green { background: #11362a; color: #6ee7b7; border-color: #1f5a44; }
-    html.dark .chip-amber { background: #3a2c12; color: #fcd34d; border-color: #5a4415; }
-    html.dark .chip-rose { background: #3d1620; color: #fda4af; border-color: #5f2130; }
-    html.dark .text-slate-900, html.dark .text-slate-800 { color: #eef3fa !important; }
-    html.dark .text-slate-700, html.dark .text-slate-600 { color: #c3cfdf !important; }
-    html.dark .text-slate-500 { color: #a9b7cc !important; }
-    html.dark .text-slate-400 { color: #8fa0b8 !important; }
-    html.dark .bg-white { background-color: var(--surface) !important; }
-    html.dark .bg-slate-50 { background-color: #16233a !important; }
-    html.dark .bg-slate-100 { background-color: #1e2d47 !important; }
-    html.dark input.bg-white, html.dark select.bg-white { background-color: #0e1a2e !important; }
-    html.dark .skeleton { background: #1a2740; }
-    html.dark .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
 
-    /* Naik taraf latar inline cerah → gelap (elak latar putih menyala dalam mod gelap) */
-    html.dark [style*="#f8fafc"], html.dark [style*="#f1f5f9"], html.dark [style*="rgb(248, 250, 252)"] { background-color: #16233a !important; }
-    html.dark [style*="#fffbeb"] { background-color: #3a2c12 !important; }
-    html.dark [style*="#ecfdf5"] { background-color: #11362a !important; }
-    html.dark [style*="#fff1f2"] { background-color: #3d1620 !important; }
-    html.dark [style*="#f8fafc"][style*="border"], html.dark [style*="#e2e8f0"] { border-color: #2a3a54 !important; }
-    html.dark .pay-card { background: linear-gradient(140deg, #0a1b33 0%, #123a6b 55%, #0a1b33 100%); }
-    html.dark #pwa-gate-modal { background: linear-gradient(135deg, #0b1424 0%, #0f1e33 100%) !important; }
-
-    .ms-logo-text {
-      color: #ffffff;
-      -webkit-text-stroke: 1.2px var(--brand);
-      paint-order: stroke fill;
-    }
     html, body {
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
@@ -124,9 +75,82 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       width: 100%;
-      min-height: 100%;
+      min-height: 100vh;
       user-select: none;
-      background-color: var(--app-bg) !important;
+      background-color: var(--app-bg);
+      color: var(--ink);
+    }
+
+    /* Latar belakang gradient lembut untuk menonjolkan kesan kaca (Glassmorphism) */
+    body {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.30), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.25), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.22), transparent 50%);
+      background-attachment: fixed;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.10), transparent 50%);
+    }
+
+    html.dark .surface, html.dark .surface-flat { background: var(--surface); border-color: var(--line); }
+    html.dark header { background: rgba(15, 23, 42, .80) !important; border-color: var(--line) !important; }
+    html.dark .app-bottom-bar { background: rgba(15, 23, 42, .85) !important; border-color: var(--line) !important; }
+    html.dark .section-title { color: var(--ink); }
+    html.dark .stat-label, html.dark .section-sub { color: #94a3b8; }
+    html.dark .stat-icon { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+    html.dark .stat-card.is-amber .stat-icon { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    html.dark .stat-card.is-green .stat-icon { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    html.dark .stat-card.is-rose .stat-icon { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    html.dark .field { background: rgba(15, 23, 42, 0.75); border-color: rgba(255, 255, 255, 0.15); color: var(--ink); }
+    html.dark .field::placeholder { color: #64748b; }
+    html.dark .btn-ghost { background: rgba(30, 41, 59, 0.75); color: #e2e8f0; border-color: rgba(255,255,255,0.08); }
+    html.dark .btn-ghost:hover { background: rgba(51, 65, 85, 0.85); }
+    html.dark .btn-outline { background: rgba(15, 23, 42, 0.65); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
+    html.dark .btn-outline:hover { background: rgba(30, 41, 59, 0.85); }
+    html.dark .table-wrap { border-color: var(--line); }
+    html.dark table.data thead th { background: rgba(30, 41, 59, 0.75); color: #94a3b8; }
+    html.dark table.data tbody td { border-color: rgba(255, 255, 255, 0.08); }
+    html.dark .row-hover:hover { background: rgba(30, 41, 59, 0.5); }
+    html.dark .chip-slate { background: rgba(30, 41, 59, 0.8); color: #cbd5e1; border-color: rgba(255,255,255,0.12); }
+    html.dark .chip-blue { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
+    html.dark .chip-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
+    html.dark .chip-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+    html.dark .chip-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.3); }
+    html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark .text-slate-500 { color: #94a3b8 !important; }
+    html.dark .text-slate-400 { color: #64748b !important; }
+    html.dark .bg-white { background-color: rgba(15, 23, 42, 0.85) !important; }
+    html.dark .bg-slate-50 { background-color: rgba(30, 41, 59, 0.6) !important; }
+    html.dark .bg-slate-100 { background-color: rgba(30, 41, 59, 0.8) !important; }
+    html.dark .bg-blue-50 { background-color: rgba(56, 189, 248, 0.14) !important; border-color: rgba(56, 189, 248, 0.25) !important; }
+    html.dark .text-blue-900, html.dark .text-blue-800, html.dark .text-blue-700 { color: #bae6fd !important; }
+    html.dark .text-rose-900 { color: #fecdd3 !important; }
+    html.dark .skeleton { background: rgba(30, 41, 59, 0.65); }
+    html.dark .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
+
+    /* Naik taraf latar inline cerah → gelap */
+    html.dark [style*="#f8fafc"], html.dark [style*="#f1f5f9"], html.dark [style*="rgb(248, 250, 252)"] { background-color: rgba(30, 41, 59, 0.55) !important; }
+    html.dark [style*="#fffbeb"] { background-color: rgba(245, 158, 11, 0.15) !important; }
+    html.dark [style*="#ecfdf5"] { background-color: rgba(16, 185, 129, 0.15) !important; }
+    html.dark [style*="#fff1f2"] { background-color: rgba(244, 63, 94, 0.15) !important; }
+    html.dark [style*="#e2e8f0"] { border-color: rgba(255, 255, 255, 0.12) !important; }
+
+    /* Pastikan resit rasmi sentiasa putih pekat */
+    #printable-receipt { background: #ffffff !important; color: #0f172a !important; }
+    html.dark #printable-receipt .text-slate-900, html.dark #printable-receipt .text-slate-800 { color: #0f172a !important; }
+    html.dark #printable-receipt .text-slate-700, html.dark #printable-receipt .text-slate-600 { color: #334155 !important; }
+    html.dark #printable-receipt .text-slate-500, html.dark #printable-receipt .text-slate-400 { color: #64748b !important; }
+    html.dark #printable-receipt [style*="#f8fafc"] { background-color: #f8fafc !important; }
+
+    .ms-logo-text {
+      color: #ffffff;
+      -webkit-text-stroke: 1.2px var(--brand);
+      paint-order: stroke fill;
     }
     input, select, textarea { font-size: 16px !important; user-select: auto; }
     @media (min-width: 640px) {
@@ -135,15 +159,13 @@
       .ms-logo-text { -webkit-text-stroke: 1.5px var(--brand); }
     }
 
-    /* ---------- Design system helpers ---------- */
+    /* ---------- Design system helpers (Glassmorphic) ---------- */
     .app-shell { max-width: 76rem; margin: 0 auto; }
-
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .safe-top { padding-top: env(safe-area-inset-top, 0px); }
 
-    /* Ruang bawah untuk bottom app bar pada mobile, hormati safe-area iPhone */
     @media (max-width: 639.98px) {
-      body { padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); }
+      body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
     }
     @media (min-width: 640px) {
       body { padding-bottom: 3rem; }
@@ -151,11 +173,25 @@
 
     .surface {
       background: var(--surface);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
     }
-    .surface-flat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .surface-flat {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .app-modal .surface {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    html.dark .app-modal .surface {
+      background: rgba(15, 23, 42, 0.92);
+    }
 
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .9rem; }
     .section-title { font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
@@ -171,72 +207,81 @@
     .chip-green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     .chip-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
     .chip-rose { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-    .chip-slate { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+    .chip-slate { background: rgba(241, 245, 249, 0.8); color: #475569; border-color: #cbd5e1; }
 
-    .stat-card { padding: 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-    .stat-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--brand); opacity: .85; }
+    .stat-card {
+      padding: 1rem; border-radius: var(--radius);
+      background: var(--surface);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5px; background: var(--brand); opacity: .9; }
     .stat-card.is-amber::before { background: #f59e0b; }
     .stat-card.is-green::before { background: #10b981; }
     .stat-card.is-rose::before { background: #f43f5e; }
-    .stat-label { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
-    .stat-value { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-top: .2rem; }
-    .stat-icon { position: absolute; top: .8rem; right: .8rem; width: 2rem; height: 2rem; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .9rem; background: var(--brand-50); color: var(--brand); }
+    .stat-label { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; display: block; padding-right: 2.2rem; }
+    .stat-value { font-size: 1.2rem; font-weight: 800; color: var(--ink); margin-top: .25rem; }
+    .stat-icon { position: absolute; top: .85rem; right: .85rem; width: 2rem; height: 2rem; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .85rem; background: var(--brand-50); color: var(--brand); }
     .stat-card.is-amber .stat-icon { background: #fffbeb; color: #b45309; }
     .stat-card.is-green .stat-icon { background: #ecfdf5; color: #047857; }
     .stat-card.is-rose .stat-icon { background: #fff1f2; color: #be123c; }
-    .stat-card::before { border-radius: 0; }
 
     /* Jalur status sisi pada kad bilik */
-    .room-card { position: relative; overflow: hidden; }
-    .room-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--line); }
+    .room-card {
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .room-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3.5px; background: var(--line); }
     .room-card.status-selesai::before { background: #10b981; }
     .room-card.status-tertunggak::before { background: #f43f5e; }
     .room-card.status-pending::before { background: #f59e0b; }
     .room-card.status-kosong::before { background: #94a3b8; }
 
     /* Skeleton loader */
-    .skeleton { position: relative; overflow: hidden; background: #eef2f7; border-radius: var(--radius); }
-    .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shimmer 1.3s infinite; }
+    .skeleton { position: relative; overflow: hidden; background: rgba(226, 232, 240, 0.6); border-radius: var(--radius); }
+    .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent); animation: shimmer 1.3s infinite; }
     @keyframes shimmer { 100% { transform: translateX(100%); } }
 
-    .field-error { font-size: 10.5px; font-weight: 700; color: #e11d48; margin-top: .3rem; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 700; border-radius: var(--radius-sm); transition: background-color .15s, color .15s, border-color .15s, transform .1s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 700; border-radius: var(--radius-sm); transition: background-color .15s, color .15s, border-color .15s, transform .1s; cursor: pointer; }
     .btn:active { transform: scale(.97); }
-    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(0, 76, 168, 0.22); }
     .btn-primary:hover { background: var(--brand-600); }
-    .btn-ghost { background: #f1f5f9; color: #475569; }
-    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-ghost { background: rgba(241, 245, 249, 0.78); color: #475569; border: 1px solid rgba(255,255,255,0.6); }
+    .btn-ghost:hover { background: rgba(226, 232, 240, 0.9); }
     .btn-success { background: #059669; color: #fff; }
     .btn-success:hover { background: #047857; }
     .btn-danger { background: #e11d48; color: #fff; }
     .btn-danger:hover { background: #be123c; }
-    .btn-outline { background: #fff; color: var(--brand); border: 1px solid var(--brand-100); }
+    .btn-outline { background: rgba(255, 255, 255, 0.78); color: var(--brand); border: 1px solid var(--brand-100); }
     .btn-outline:hover { background: var(--brand-50); }
 
     .field-label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: .35rem; }
     .field {
       width: 100%; padding: .62rem .8rem; border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1; background: #fff; color: var(--ink); outline: none;
+      border: 1px solid rgba(203, 213, 225, 0.85); background: rgba(255, 255, 255, 0.82); color: var(--ink); outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
     .field:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(0, 76, 168, .12); }
 
-    .pay-card { background: linear-gradient(140deg, #002f68 0%, #004ca8 55%, #0b2a55 100%); color: #fff; border-radius: var(--radius); position: relative; overflow: hidden; }
-    .pay-card::after { content: ""; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,255,255,.14), transparent 70%); }
+    .pay-card { background: linear-gradient(140deg, rgba(0, 47, 104, 0.92) 0%, rgba(0, 76, 168, 0.88) 55%, rgba(11, 42, 85, 0.94) 100%); backdrop-filter: blur(16px); color: #fff; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.2); position: relative; overflow: hidden; }
+    .pay-card::after { content: ""; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,255,255,.15), transparent 70%); pointer-events: none; }
 
-    .row-hover:hover { background: #f8fafc; }
-    .table-wrap { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+    .row-hover:hover { background: rgba(255, 255, 255, 0.45); }
+    .table-wrap { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: rgba(255, 255, 255, 0.45); }
     table.data { width: 100%; border-collapse: collapse; }
-    table.data thead th { background: #f8fafc; color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; font-weight: 800; padding: .6rem .75rem; text-align: left; }
-    table.data tbody td { padding: .7rem .75rem; border-top: 1px solid #f1f5f9; }
+    table.data thead th { background: rgba(248, 250, 252, 0.75); color: #475569; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; font-weight: 800; padding: .6rem .75rem; text-align: left; }
+    table.data tbody td { padding: .7rem .75rem; border-top: 1px solid rgba(226, 232, 240, 0.6); }
 
     .app-modal {
       position: fixed !important;
       inset: 0 !important;
-      background-color: rgba(15, 23, 42, 0.72) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
       z-index: 999999 !important;
       display: none;
       align-items: center !important;
@@ -245,11 +290,10 @@
       overflow-y: auto !important;
     }
 
-    /* Loading Screen (Disembunyikan secara lalai supaya tidak tergantung) */
     #global-loader {
       position: fixed !important;
       inset: 0 !important;
-      background-color: rgba(15, 23, 42, 0.5) !important;
+      background-color: rgba(15, 23, 42, 0.45) !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
       z-index: 99999999 !important;
@@ -262,7 +306,8 @@
     #pwa-gate-modal {
       position: fixed !important;
       inset: 0 !important;
-      background: linear-gradient(135deg, #eef4fc 0%, #dbeafe 100%) !important;
+      background: rgba(15, 23, 42, 0.72) !important;
+      backdrop-filter: blur(10px) !important;
       z-index: 999999999 !important;
       display: none;
       align-items: center !important;
@@ -290,14 +335,15 @@
 </head>
 <body id="app-body" class="text-slate-800 antialiased min-h-screen selection:bg-blue-700 selection:text-white">
 
-  <!-- BANNER CADANGAN PASANG PWA (boleh ditolak, tidak menyekat akses) -->
+  <!-- BANNER CADANGAN PASANG PWA -->
   <div id="pwa-gate-modal" class="no-print">
-    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 max-w-sm w-full text-center shadow-2xl border border-blue-100 space-y-3 relative">
+    <div class="surface rounded-2xl p-4 sm:p-5 max-w-sm w-full text-center shadow-2xl space-y-3 relative">
       <button type="button" id="pwa-gate-dismiss" onclick="dismissPwaGate()" aria-label="Tutup" class="absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
         <i class="fa-solid fa-xmark text-xs"></i>
       </button>
       <div class="w-14 h-14 mx-auto rounded-2xl p-1.5 bg-gradient-to-tr from-blue-500 to-sky-400 shadow flex items-center justify-center">
-        <img src="LogoMSRoomstay.png" alt="MSRoomstay" class="w-full h-full object-contain rounded-xl bg-white p-1">
+        <img src="LogoMSRoomstay.png" alt="MSRoomstay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain rounded-xl bg-white p-1">
+        <div style="display:none;" class="w-full h-full rounded-xl bg-white text-blue-600 items-center justify-center text-xl"><i class="fa-solid fa-house-chimney"></i></div>
       </div>
       <div class="space-y-1 px-2">
         <h2 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">Pasang Aplikasi MSRoomstay</h2>
@@ -326,12 +372,13 @@
     </div>
   </div>
 
-  <!-- Loading Screen (Kotak Putih, Latar Belakang Blur) -->
+  <!-- Loading Screen -->
   <div id="global-loader" class="text-slate-800 select-none">
-    <div class="bg-white border border-slate-200 p-6 rounded-3xl flex flex-col items-center space-y-4 shadow-2xl max-w-xs mx-4 text-center">
+    <div class="surface p-6 rounded-3xl flex flex-col items-center space-y-4 shadow-2xl max-w-xs mx-4 text-center">
       <div class="relative w-16 h-16 flex items-center justify-center">
         <div class="w-16 h-16 border-4 border-blue-100 border-t-blue-600 rounded-full animate-spin"></div>
-        <img src="LogoMSRoomstay.png" alt="Logo" class="w-10 h-10 rounded-xl object-contain shadow-xs absolute bg-blue-50/70 p-1">
+        <img src="LogoMSRoomstay.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-10 h-10 rounded-xl object-contain shadow-xs absolute bg-blue-50/70 p-1">
+        <div style="display:none;" class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 items-center justify-center absolute text-base"><i class="fa-solid fa-house-chimney"></i></div>
       </div>
       <div class="space-y-1">
         <p id="loader-text" class="text-xs sm:text-sm font-bold text-slate-800">Memuatkan Sistem...</p>
@@ -343,17 +390,18 @@
   <div id="toast-container" class="fixed top-20 sm:top-20 left-3 right-3 sm:left-auto sm:right-4 z-[9999999] flex flex-col space-y-2 pointer-events-none max-w-sm ml-auto"></div>
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 no-print" style="background: rgba(255,255,255,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);">
+  <header class="sticky top-0 z-30 no-print" style="background: rgba(255,255,255,.76); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); border-bottom: 1px solid rgba(255,255,255,.85);">
     <div class="app-shell px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <button type="button" onclick="switchView('tenant')" class="flex items-center gap-2.5 py-2 text-left">
-          <img src="LogoMSRoomstay.png" alt="Logo MSRoomstay" class="w-9 h-9 rounded-lg object-contain flex-shrink-0" style="background: var(--brand-50); padding: 2px;">
+          <img src="LogoMSRoomstay.png" alt="Logo MSRoomstay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-9 h-9 rounded-lg object-contain flex-shrink-0" style="background: var(--brand-50); padding: 2px;">
+          <div style="display:none; background: var(--brand); color: #fff;" class="w-9 h-9 rounded-lg items-center justify-center flex-shrink-0 text-sm shadow-sm"><i class="fa-solid fa-house-chimney"></i></div>
           <span class="flex items-baseline font-black tracking-tight text-lg select-none">
             <span class="ms-logo-text">MS</span><span style="color: var(--brand);">Roomstay</span>
           </span>
         </button>
 
-        <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-xl" style="background: #f1f5f9;">
+        <nav class="hidden lg:flex items-center gap-0.5 p-1 rounded-xl border border-white/60 dark:border-white/10" style="background: rgba(241, 245, 249, 0.55);">
           <button type="button" onclick="switchView('tenant')" id="btn-tenant-desktop" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 transition">
             Penyewa
           </button>
@@ -394,7 +442,7 @@
   </header>
 
   <!-- Mobile Bottom App Bar -->
-  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 no-print flex justify-around items-center px-2 safe-bottom app-bottom-bar" style="height: calc(4rem + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(15,23,42,.06);">
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 no-print flex justify-around items-center px-2 safe-bottom app-bottom-bar" style="height: calc(4rem + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.78); backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%); border-top: 1px solid rgba(255,255,255,.85); box-shadow: 0 -6px 20px rgba(15,23,42,.06);">
     <button type="button" onclick="switchView('tenant')" id="bnav-tenant" class="flex flex-col items-center justify-center w-full py-1 text-blue-600 font-bold transition">
       <i class="fa-solid fa-house-chimney text-base"></i>
       <span class="text-[10px] mt-1">Bilik</span>
@@ -424,15 +472,15 @@
     <div id="view-owner" style="display:none;" class="space-y-4 sm:space-y-6">
 
       <!-- Bar alat pemilik -->
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
         <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Dashboard Pemilik</h1>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
           <button type="button" id="btn-open-inbox" onclick="openInboxModal()" title="Resit menunggu pengesahan" style="display:none; background:#fffbeb; color:#b45309; border:1px solid #fde68a;" class="btn w-auto px-2.5 h-9 rounded-lg items-center gap-1.5 text-xs">
             <i class="fa-solid fa-bell text-xs"></i>
             <span id="inbox-count-badge" class="font-extrabold">0</span>
           </button>
-          <select id="select-bulan" onchange="loadOwnerData()" class="field !py-2 !px-3 text-xs font-bold w-auto"></select>
+          <select id="select-bulan" onchange="loadOwnerData()" class="field !py-1.5 !px-2.5 text-xs font-bold w-auto max-w-[145px] sm:max-w-none"></select>
           <button type="button" onclick="loadOwnerData()" title="Muat Semula" aria-label="Muat semula dashboard" class="btn btn-ghost w-9 h-9 rounded-lg flex-shrink-0">
             <i class="fa-solid fa-rotate text-xs"></i>
           </button>
@@ -467,16 +515,21 @@
       </div>
 
       <!-- Borang Pendaftaran Penyewa -->
-      <div class="surface p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <i class="fa-solid fa-file-signature text-lg flex-shrink-0" style="color: var(--brand);"></i>
+      <div class="surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <i class="fa-solid fa-file-signature text-lg mt-0.5 sm:mt-0 flex-shrink-0" style="color: var(--brand);"></i>
           <div class="min-w-0">
-            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Pendaftaran Penyewa</h4>
-            <p class="text-[11px] text-slate-500 hidden sm:block">Daftarkan penyewa baharu terus ke dalam sistem.</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Pendaftaran Penyewa</h4>
+              <button type="button" onclick="copyToClipboard(document.getElementById('owner-reg-pin').innerText, 'PIN Pendaftaran')" title="Klik untuk salin PIN Pendaftaran" class="chip chip-blue cursor-pointer">
+                <i class="fa-solid fa-key text-[9px]"></i> PIN: <span id="owner-reg-pin" class="font-mono">8899</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Kongsi PIN pendaftaran di atas kepada penyewa baharu.</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button type="button" onclick="openDaftarModal()" class="btn btn-primary px-3.5 py-2 text-xs">
+        <div class="flex items-center gap-2 flex-shrink-0 w-full sm:w-auto">
+          <button type="button" onclick="openDaftarModal()" class="btn btn-primary w-full sm:w-auto px-3.5 py-2 text-xs">
             <i class="fa-solid fa-user-plus"></i> Daftar Penyewa
           </button>
         </div>
@@ -513,9 +566,9 @@
 
       <!-- SEJARAH PENYEWA LAMA -->
       <div class="surface p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
           <h3 class="section-title text-sm">Sejarah Penyewa</h3>
-          <input type="text" id="history-search" oninput="filterHistory()" placeholder="Cari nama / bilik..." class="field !py-1.5 !px-3 text-xs w-40 sm:w-56">
+          <input type="text" id="history-search" oninput="filterHistory()" placeholder="Cari nama / bilik..." class="field !py-1.5 !px-3 text-xs w-full sm:w-56">
         </div>
         <div id="history-list" class="space-y-2"></div>
         <p id="history-empty-note" class="text-xs text-slate-400 text-center py-5">Tiada rekod penyewa lama.</p>
@@ -525,14 +578,14 @@
     <!-- 2. PORTAL PENYEWA -->
     <div id="view-tenant" style="display:block;" class="space-y-4 sm:space-y-5">
       <div id="tenant-list-section" class="space-y-4">
-        <div class="flex items-center justify-between gap-3">
-          <div>
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
             <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Senarai Bilik</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Pilih bilik anda untuk semak bayaran & resit.</p>
+            <p class="text-xs text-slate-500 mt-0.5 truncate">Pilih bilik anda untuk semak bayaran & resit.</p>
           </div>
-          <div class="flex items-center gap-2 flex-shrink-0">
-            <button type="button" onclick="openDaftarModal()" class="btn btn-primary px-3.5 py-2 text-xs">
-              <i class="fa-solid fa-user-plus"></i> <span class="hidden sm:inline">Daftar Penyewa</span>
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            <button type="button" onclick="openDaftarModal()" class="btn btn-primary px-3 sm:px-3.5 py-2 text-xs">
+              <i class="fa-solid fa-user-plus"></i> <span>Daftar</span>
             </button>
             <button type="button" onclick="loadPublicRooms(true)" title="Muat Semula" aria-label="Muat semula senarai bilik" class="btn btn-ghost w-9 h-9 rounded-lg">
               <i class="fa-solid fa-rotate text-xs"></i>
@@ -617,10 +670,8 @@
             </div>
 
             <div class="bg-white p-4 rounded-xl text-slate-900 flex flex-col items-center justify-center text-center space-y-2">
-              <span class="text-[10px] font-extrabold uppercase" style="color: var(--brand);">DuitNow QR</span>
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020201021126810014A000000615000101065641670214130100071577140317AQIL%20FROZEN%20FOOD%20041001821890025204000053034585802MY5917AQIL%20FROZEN%20FOOD%206002MY621305090079315856304141F" 
-                   alt="DuitNow QR Rasmi AQIL FROZEN FOOD" 
-                   class="w-32 h-32 sm:w-36 sm:h-36 border border-slate-100 rounded-xl p-1 bg-white object-contain">
+              <span class="text-[10px] font-extrabold uppercase" style="color: #004ca8;">DuitNow QR</span>
+              <div id="duitnow-qr-box" class="w-32 h-32 sm:w-36 sm:h-36 border border-slate-100 rounded-xl p-1.5 bg-white flex items-center justify-center overflow-hidden"></div>
             </div>
           </div>
         </div>
@@ -631,7 +682,6 @@
             <table class="data min-w-[360px]">
               <thead>
                 <tr>
-
                   <th>Bulan</th>
                   <th>Jumlah</th>
                   <th>Status</th>
@@ -973,7 +1023,7 @@
           </label>
           <input type="file" id="pay-tenant-file" accept="image/*,.pdf" required onchange="previewSelectedFile(this, 'pay-tenant-preview')"
                  class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 border border-slate-300 rounded-xl p-1.5 bg-white focus:outline-none">
-          <p class="text-[9.5px] text-slate-400 mt-1.5 italic">Format: Gambar (JPG, PNG) atau PDF</p>
+          <p class="text-[9.5px] text-slate-400 mt-1.5 italic">Format: Gambar (JPG, PNG) atau PDF (Maks 5MB)</p>
           <div id="pay-tenant-preview" class="mt-2.5"></div>
         </div>
 
@@ -991,7 +1041,8 @@
   <div id="modal-tenant-auth" class="app-modal">
     <div class="surface max-w-sm w-full p-5 sm:p-6 space-y-4 mx-auto my-auto" style="border-radius: 24px;">
       <div class="text-center space-y-1.5">
-        <img src="LogoMSRoomstay.png" alt="MSRoomstay" class="w-14 h-14 rounded-2xl mx-auto mb-1 object-contain" style="background: var(--brand-50); padding: 4px;">
+        <img src="LogoMSRoomstay.png" alt="MSRoomstay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-2xl mx-auto mb-1 object-contain" style="background: var(--brand-50); padding: 4px;">
+        <div style="display:none; background: var(--brand-50); color: var(--brand);" class="w-14 h-14 rounded-2xl mx-auto mb-1 items-center justify-center text-xl"><i class="fa-solid fa-shield-halved"></i></div>
         <div class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pengesahan Keselamatan</span></div>
         <h3 class="text-base font-extrabold text-slate-900" id="auth-modal-room-name">Bilik -</h3>
         <p class="text-xs text-slate-500">Penyewa: <strong id="auth-modal-tenant-name" class="text-slate-800">-</strong></p>
@@ -1017,7 +1068,8 @@
   <div id="modal-password" class="app-modal">
     <div class="surface max-w-sm w-full p-5 sm:p-6 space-y-4 mx-auto my-auto" style="border-radius: 24px;">
       <div class="text-center space-y-1.5">
-        <img src="LogoMSRoomstay.png" alt="MSRoomstay" class="w-14 h-14 rounded-2xl mx-auto mb-1 object-contain" style="background: var(--brand-50); padding: 4px;">
+        <img src="LogoMSRoomstay.png" alt="MSRoomstay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-14 h-14 rounded-2xl mx-auto mb-1 object-contain" style="background: var(--brand-50); padding: 4px;">
+        <div style="display:none; background: var(--brand-50); color: var(--brand);" class="w-14 h-14 rounded-2xl mx-auto mb-1 items-center justify-center text-xl"><i class="fa-solid fa-lock"></i></div>
         <h3 class="text-base font-extrabold text-slate-900">Akses Pemilik</h3>
         <p class="text-xs text-slate-500">Masukkan kata laluan untuk membuka dashboard.</p>
       </div>
@@ -1219,7 +1271,7 @@
     </div>
   </div>
 
-  <!-- MODAL PENDAFTARAN PENYEWA BAHARU (3B — terbuka) -->
+  <!-- MODAL PENDAFTARAN PENYEWA BAHARU -->
   <div id="modal-daftar" class="app-modal">
     <div class="surface max-w-md w-full p-5 sm:p-6 space-y-4 mx-auto my-auto" style="border-radius: 24px;">
       <div class="flex justify-between items-start border-b border-slate-100 pb-3">
@@ -1261,13 +1313,17 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="field-label">Tarikh Masuk</label>
-            <input type="date" id="daftar-tarikh" class="field">
+            <label class="field-label">Tarikh Masuk <span class="text-rose-500 text-[10px]">*</span></label>
+            <input type="date" id="daftar-tarikh" required class="field">
           </div>
           <div>
-            <label class="field-label">Amaun Sewa / Bulan (RM) <span class="text-rose-500 text-[10px]">*</span></label>
-            <input type="number" id="daftar-amaun" required min="1" step="1" class="field" placeholder="350">
+            <label class="field-label">Kadar Sewa Rasmi (RM)</label>
+            <input type="number" id="daftar-amaun" readonly class="field opacity-80 cursor-not-allowed" placeholder="350">
           </div>
+        </div>
+        <div>
+          <label class="field-label">Kod PIN Pendaftaran <span class="text-rose-500 text-[10px]">*</span></label>
+          <input type="text" id="daftar-pin" required inputmode="numeric" maxlength="8" class="field font-mono tracking-widest" placeholder="Dapatkan kod daripada pemilik">
         </div>
         <p id="daftar-error" class="text-rose-500 text-[11px] font-bold hidden"></p>
 
@@ -1284,9 +1340,10 @@
   <!-- MODAL RESIT A4 -->
   <div id="modal-receipt" class="app-modal">
     <div class="bg-white max-w-2xl w-full p-5 sm:p-8 space-y-4 sm:space-y-5 my-auto" id="printable-receipt" style="border-radius: 16px; box-shadow: var(--shadow-lg);">
-      <div class="flex justify-between items-start border-b-2 pb-3" style="border-color: var(--brand);">
+      <div class="flex justify-between items-start border-b-2 pb-3" style="border-color: #004ca8;">
         <div class="flex items-center space-x-2.5">
-          <img src="LogoMSRoomstay.png" alt="MSRoomstay" class="w-12 h-12 rounded-xl object-contain" style="background: var(--brand-50); padding: 4px;">
+          <img src="LogoMSRoomstay.png" alt="MSRoomstay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-12 h-12 rounded-xl object-contain" style="background: #eef4fc; padding: 4px;">
+          <div style="display:none; background: #004ca8; color: #fff;" class="w-12 h-12 rounded-xl items-center justify-center text-lg"><i class="fa-solid fa-house-chimney"></i></div>
           <div>
             <div class="font-extrabold text-base sm:text-xl tracking-tight leading-tight flex items-baseline">
               <span class="ms-logo-text" style="-webkit-text-stroke: 1.5px #004ca8 !important; color: #ffffff !important;">MS</span><span style="color: #004ca8 !important;">Roomstay</span>
@@ -1297,8 +1354,8 @@
         </div>
         
         <div class="text-right space-y-1">
-          <div class="inline-block px-2.5 py-1 rounded-lg" style="background: var(--brand-50); border: 1px solid var(--brand-100);">
-            <span class="text-[9px] sm:text-[10px] font-mono font-bold" style="color: var(--brand-700);" id="rcpt-no">REC-0000</span>
+          <div class="inline-block px-2.5 py-1 rounded-lg" style="background: #eef4fc; border: 1px solid #d9e7f8;">
+            <span class="text-[9px] sm:text-[10px] font-mono font-bold" style="color: #003f8a;" id="rcpt-no">REC-0000</span>
           </div>
           <p class="text-[9px] sm:text-[10px] text-slate-500 font-semibold" id="rcpt-date">Tarikh: -</p>
         </div>
@@ -1320,9 +1377,9 @@
         </div>
       </div>
 
-      <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--line);">
+      <div class="rounded-xl overflow-hidden" style="border: 1px solid #e2e8f0;">
         <table class="w-full text-left text-xs min-w-[320px]">
-          <thead class="uppercase font-bold text-[10px]" style="background: var(--brand-50); color: var(--brand-700);">
+          <thead class="uppercase font-bold text-[10px]" style="background: #eef4fc; color: #003f8a;">
             <tr>
               <th class="py-2.5 px-2.5 w-8 text-center">Bil</th>
               <th class="py-2.5 px-2.5">Keterangan</th>
@@ -1340,18 +1397,18 @@
               <td class="py-2.5 px-2.5 text-right font-bold text-slate-900 text-xs" id="rcpt-amount">0.00</td>
             </tr>
           </tbody>
-          <tfoot class="border-t font-bold text-slate-900" style="background: #f8fafc; border-color: var(--line);">
+          <tfoot class="border-t font-bold text-slate-900" style="background: #f8fafc; border-color: #e2e8f0;">
             <tr>
               <td colspan="3" class="py-2.5 px-2.5 text-right uppercase tracking-wider text-[9px] sm:text-[10px]">Jumlah Bayaran</td>
-              <td class="py-2.5 px-2.5 text-right text-xs sm:text-sm font-extrabold" style="color: var(--brand);" id="rcpt-total">RM 0.00</td>
+              <td class="py-2.5 px-2.5 text-right text-xs sm:text-sm font-extrabold" style="color: #004ca8;" id="rcpt-total">RM 0.00</td>
             </tr>
           </tfoot>
         </table>
       </div>
 
-      <div class="p-3.5 rounded-xl text-[10px] text-slate-600 space-y-1.5 leading-relaxed" style="background: #f8fafc; border: 1px solid var(--line);">
+      <div class="p-3.5 rounded-xl text-[10px] text-slate-600 space-y-1.5 leading-relaxed" style="background: #f8fafc; border: 1px solid #e2e8f0;">
         <div class="flex items-center space-x-1.5 font-bold text-slate-800 text-[10.5px]">
-          <i class="fa-solid fa-circle-info text-xs" style="color: var(--brand);"></i>
+          <i class="fa-solid fa-circle-info text-xs" style="color: #004ca8;"></i>
           <span>TERMA & CATATAN PENTING</span>
         </div>
         <ol class="list-decimal list-inside space-y-1 pl-0.5 text-slate-600">
@@ -1428,6 +1485,34 @@
     let loaderTimer = null;
     let pastTenantsAll = [];
     let pastTenantsByRoom = {};
+    const DUITNOW_QR_PAYLOAD = "00020201021126810014A000000615000101065641670214130100071577140317AQIL FROZEN FOOD 041001821890025204000053034585802MY5917AQIL FROZEN FOOD 6002MY621305090079315856304141F";
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderDuitNowQR() {
+      const box = document.getElementById('duitnow-qr-box');
+      if (!box || box.dataset.rendered === '1') return;
+      if (typeof QRCode !== 'undefined') {
+        box.innerHTML = '';
+        new QRCode(box, {
+          text: DUITNOW_QR_PAYLOAD,
+          width: 128,
+          height: 128,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        box.dataset.rendered = '1';
+      }
+    }
 
     function checkPwaInstallState() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -1510,7 +1595,6 @@
       if (loaderText) loaderText.innerText = text;
       if (loader) loader.style.setProperty('display', 'flex', 'important');
 
-      // Failsafe timer: pastikan loading tidak tergantung lebih 5 saat
       if (loaderTimer) clearTimeout(loaderTimer);
       loaderTimer = setTimeout(() => {
         hideLoading();
@@ -1527,7 +1611,6 @@
       const sel = document.getElementById('daftar-bilik');
       if (!sel) return;
 
-      // Pastikan senarai bilik tersedia (jika belum dimuat, ambil dari API awam).
       let rooms = currentRooms || [];
       if (!rooms || rooms.length === 0) {
         showLoading("Memuatkan senarai bilik...");
@@ -1544,7 +1627,6 @@
 
       sel.innerHTML = '<option value="">-- Pilih bilik kosong --</option>';
 
-      // Isi dropdown dengan bilik KOSONG sahaja.
       const kosong = (rooms || []).filter(r => r.status === 'Kosong');
       kosong.forEach(r => {
         const opt = document.createElement('option');
@@ -1555,11 +1637,13 @@
 
       window._daftarRooms = kosong;
 
+      const todayIso = new Date().toISOString().split('T')[0];
       document.getElementById('daftar-nama').value = '';
       document.getElementById('daftar-ic').value = '';
       document.getElementById('daftar-tel').value = '';
-      document.getElementById('daftar-tarikh').value = '';
+      document.getElementById('daftar-tarikh').value = todayIso;
       document.getElementById('daftar-amaun').value = '';
+      document.getElementById('daftar-pin').value = '';
       document.getElementById('daftar-error').classList.add('hidden');
 
       const info = document.getElementById('daftar-bilik-info');
@@ -1575,10 +1659,7 @@
       const amaunEl = document.getElementById('daftar-amaun');
       const rooms = window._daftarRooms || [];
       const room = rooms.find(r => r.id === idBilik);
-      // Pra-isi amaun sewa dengan harga bilik (boleh ubah jika amaun dipersetujui lain).
-      if (room && room.harga && (!amaunEl.value || amaunEl.value === '')) {
-        amaunEl.value = room.harga;
-      }
+      amaunEl.value = (room && room.harga) ? room.harga : '';
     }
 
     function handleDaftarSubmit(e) {
@@ -1590,6 +1671,7 @@
       const tel = document.getElementById('daftar-tel').value.trim();
       const tarikh = document.getElementById('daftar-tarikh').value;
       const amaun = document.getElementById('daftar-amaun').value;
+      const regPin = document.getElementById('daftar-pin').value.trim();
       const errEl = document.getElementById('daftar-error');
       const btn = document.getElementById('btn-daftar-submit');
 
@@ -1598,12 +1680,12 @@
       if (!idBilik) return fail('Sila pilih bilik.');
       if (!nama) return fail('Sila masukkan nama penuh.');
       if (!ic) return fail('Sila masukkan No. IC.');
+      if (!tarikh) return fail('Sila pilih tarikh masuk.');
+      if (!regPin) return fail('Sila masukkan Kod PIN Pendaftaran daripada pemilik.');
 
-      // Validasi format No. IC: 12 digit (buang sengkang/ruang).
       const icClean = ic.replace(/[^0-9]/g, '');
       if (icClean.length !== 12) return fail('No. IC tidak sah — perlu 12 digit (cth 001122110112).');
 
-      // Validasi format No. Telefon (jika diisi): 10–11 digit.
       const telClean = tel.replace(/[^0-9]/g, '');
       if (tel && (telClean.length < 10 || telClean.length > 11)) {
         return fail('No. Telefon tidak sah — perlu 10–11 digit (cth 0123456789).');
@@ -1611,7 +1693,6 @@
 
       if (!amaun || Number(amaun) <= 0) return fail('Sila masukkan amaun bayaran sewa bulanan yang dipersetujui.');
 
-      // Semak bilik masih kosong (elak perlumbaan data).
       const bilik = (currentRooms || []).find(r => r.id === idBilik);
       if (bilik && bilik.status !== 'Kosong') {
         return fail(`Bilik ${idBilik} sudah mempunyai penyewa semasa. Sila pilih bilik lain.`);
@@ -1627,7 +1708,8 @@
         icPenyewa: ic,
         telPenyewa: tel,
         tarikhMasuk: tarikh,
-        amaunSewa: Number(amaun)
+        amaunSewa: Number(amaun),
+        regPin: regPin
       };
 
       (async () => {
@@ -1658,7 +1740,6 @@
       if (el) el.style.setProperty('display', 'flex', 'important');
     }
 
-    // Tukar tarikh paparan (DD-MM-YYYY atau DDMMYYYY) kepada format input <input type="date"> (yyyy-MM-dd).
     function toDateInputValue(val) {
       if (!val) return '';
       const s = val.toString().trim();
@@ -1668,7 +1749,6 @@
       return '';
     }
 
-    // Baca tarikh dan pulangkan { year, month } (month 0-based) dari pelbagai format.
     function parseDateParts(val) {
       if (!val) return null;
       const s = val.toString().trim();
@@ -1711,11 +1791,19 @@
       else document.documentElement.classList.remove('dark');
       try { localStorage.setItem('msr_theme', theme); } catch (e) {}
       updateThemeIcon();
+      renderDuitNowQR();
     }
 
     function toggleTheme() {
       const isDark = document.documentElement.classList.contains('dark');
       applyTheme(isDark ? 'light' : 'dark');
+      const cached = sessionStorage.getItem("cached_rooms");
+      if (cached) {
+        try { renderPublicRooms(JSON.parse(cached)); } catch (e) {}
+      }
+      if (authenticatedPassword && currentRooms.length > 0) {
+        loadOwnerData();
+      }
       showToast(isDark ? 'Tema cerah diaktifkan.' : 'Tema gelap diaktifkan.', 'info');
     }
 
@@ -1756,7 +1844,7 @@
       }
 
       toast.className = `pointer-events-auto flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-bold toast-enter ${bgClass}`;
-      toast.innerHTML = `<i class="fa-solid ${icon} text-sm flex-shrink-0"></i><span class="flex-1 leading-snug">${message}</span>`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm flex-shrink-0"></i><span class="flex-1 leading-snug">${escapeHtml(message)}</span>`;
 
       container.appendChild(toast);
 
@@ -1882,13 +1970,20 @@
         return;
       }
 
+      const isDark = document.documentElement.classList.contains('dark');
+
       rooms.forEach(b => {
         const isOccupied = (b.status === 'Berpenghuni' || (b.namaPenyewa && b.namaPenyewa !== ''));
         const card = document.createElement('div');
         
-        card.className = `room-card ${isOccupied ? 'status-selesai' : 'status-kosong'} p-4 pl-4 rounded-2xl transition-all cursor-pointer active:scale-[.98] ${isOccupied ? 'hover:shadow-md' : ''}`;
-        card.style.background = isOccupied ? 'var(--surface)' : 'transparent';
-        card.style.border = `1px solid ${isOccupied ? 'var(--brand-100)' : 'var(--line)'}`;
+        card.className = `room-card ${isOccupied ? 'status-selesai' : 'status-kosong'} p-3.5 sm:p-4 pl-4 rounded-2xl transition-all cursor-pointer active:scale-[.98] ${isOccupied ? 'hover:shadow-md' : ''}`;
+        if (isOccupied) {
+          card.style.background = isDark ? 'rgba(15, 23, 42, 0.68)' : 'rgba(255, 255, 255, 0.72)';
+          card.style.border = isDark ? '1px solid rgba(56, 189, 248, 0.25)' : '1px solid rgba(255, 255, 255, 0.85)';
+        } else {
+          card.style.background = isDark ? 'rgba(15, 23, 42, 0.38)' : 'rgba(255, 255, 255, 0.40)';
+          card.style.border = isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(255, 255, 255, 0.55)';
+        }
 
         card.onclick = () => {
           if (!isOccupied) {
@@ -1900,10 +1995,10 @@
 
         card.innerHTML = `
           <div class="flex justify-between items-center gap-2">
-            <h3 class="font-extrabold text-slate-900 text-sm truncate">${b.nama}</h3>
+            <h3 class="font-extrabold text-slate-900 text-sm truncate">${escapeHtml(b.nama)}</h3>
             <span class="text-[10px] font-bold ${!isOccupied ? 'text-amber-600' : 'text-blue-700'} whitespace-nowrap">${!isOccupied ? 'Kosong' : 'Disewa'}</span>
           </div>
-          <p class="text-[11px] text-slate-500 truncate mt-1 ${isOccupied ? '' : 'italic'}">${isOccupied ? (b.namaPenyewa || 'Penyewa Berdaftar') : 'Belum berpenghuni'}</p>
+          <p class="text-[11px] text-slate-500 truncate mt-1 ${isOccupied ? '' : 'italic'}">${isOccupied ? escapeHtml(b.namaPenyewa || 'Penyewa Berdaftar') : 'Belum berpenghuni'}</p>
         `;
         container.appendChild(card);
       });
@@ -1975,9 +2070,6 @@
       const currentYear = today.getFullYear();
       const currentMonth = today.getMonth();
 
-      // Bulan mula penyata = max(Tarikh Masuk penyewa, September 2026).
-      // Rekod sistem bermula September 2026; penyewa yang mula sebelum itu tetap
-      // bermula September 2026, dan yang mula selepas itu bermula bulan mereka.
       let curY = 2026;
       let curM = 8; // September 2026
 
@@ -1988,7 +2080,6 @@
       }
 
       const senaraiKitaranWajib = [];
-      // Jana hanya jika bulan mula tidak melebihi bulan semasa.
       while (curY < currentYear || (curY === currentYear && curM <= currentMonth)) {
         senaraiKitaranWajib.push(SENARAI_BULAN_MELAYU[curM] + " " + curY);
         curM++;
@@ -2029,6 +2120,8 @@
 
         let badgeHtml = '';
         let actionBtn = '';
+        const safeBulan = escapeHtml(p.bulan || '-');
+        const safeJumlah = Number(p.jumlah || t.kadarSewa || 350);
 
         if (isSelesai) {
           badgeHtml = `<span class="chip chip-green">Selesai</span>`;
@@ -2038,13 +2131,13 @@
           actionBtn = `<span class="text-slate-500 text-xs italic">Sedang Disemak</span>`;
         } else {
           badgeHtml = `<span class="chip chip-rose">Tertunggak</span>`;
-          actionBtn = `<button type="button" onclick="openPayTenantModal('${p.bulan}', ${p.jumlah || t.kadarSewa || 350})" class="btn btn-success px-3.5 py-1.5 text-xs min-w-[84px]"><i class="fa-solid fa-credit-card"></i> Bayar</button>`;
+          actionBtn = `<button type="button" onclick="openPayTenantModal('${safeBulan}', ${safeJumlah})" class="btn btn-success px-3.5 py-1.5 text-xs min-w-[84px]"><i class="fa-solid fa-credit-card"></i> Bayar</button>`;
         }
 
         tbody.innerHTML += `
           <tr class="row-hover">
-            <td class="px-3 font-bold text-slate-800 text-xs">${p.bulan || '-'}</td>
-            <td class="px-3 text-slate-600 text-xs font-semibold">RM ${p.jumlah || t.kadarSewa || 350}</td>
+            <td class="px-3 font-bold text-slate-800 text-xs">${safeBulan}</td>
+            <td class="px-3 text-slate-600 text-xs font-semibold">RM ${safeJumlah}</td>
             <td class="px-3">${badgeHtml}</td>
             <td class="px-3 text-right">${actionBtn}</td>
           </tr>
@@ -2081,6 +2174,10 @@
 
       if (!file) {
         showToast('Sila muat naik resit/bukti bayaran!', 'warning');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Saiz fail terlalu besar (maksimum 5MB).', 'error');
         return;
       }
 
@@ -2142,12 +2239,9 @@
       const rawResit = (p.resit || '').toString().trim();
       let resitNo = '';
 
-      // Keutamaan: No. Resit sebenar jika ada (REC-OWNER / REC-BUKTI).
       if (rawResit.includes('|')) resitNo = rawResit.split('|')[0].trim();
       else if (rawResit !== '-' && rawResit !== '') resitNo = rawResit;
 
-      // Jika tiada nombor resit sebenar, jana nombor berurutan yang stabil
-      // berdasarkan kedudukan rekod dalam penyata (dimulai dari bulan tertua).
       if (!resitNo || resitNo === 'REC-AUTO') {
         const jumlah = currentTenantPayments.length || 1;
         const seq = String(Math.max(1, jumlah - idx)).padStart(4, '0');
@@ -2191,7 +2285,7 @@
       showLoading("Mengesahkan kata laluan...");
 
       try {
-        const res = await apiGet({ action: "verifyOwnerPassword", password: pass });
+        const res = await apiPost({ action: "verifyOwnerPassword", password: pass });
         hideLoading();
         btn.disabled = false;
         if (res.success) {
@@ -2220,11 +2314,10 @@
       showToast('Dashboard pemilik dikunci.', 'info');
     }
 
-    // Animasi masuk lembut untuk peralihan tab.
     function animateView(el) {
       if (!el) return;
       el.classList.remove('view-enter');
-      void el.offsetWidth; // paksa reflow supaya animasi berulang
+      void el.offsetWidth;
       el.classList.add('view-enter');
     }
 
@@ -2303,7 +2396,7 @@
       renderRoomSkeletons('grid-bilik-owner', 8);
 
       try {
-        const res = await apiGet({ action: "getOwnerDashboardData", month: selectedMonth, password: authenticatedPassword });
+        const res = await apiPost({ action: "getOwnerDashboardData", month: selectedMonth, password: authenticatedPassword });
         hideLoading();
         if (res.success) renderOwnerDashboard(res.data);
       } catch (err) {
@@ -2326,6 +2419,9 @@
       document.getElementById('stat-kosong').innerText = data.stats.bilikKosong;
       document.getElementById('stat-kutipan').innerText = 'RM ' + data.stats.kutipanBulanan;
       document.getElementById('stat-tunggakan').innerText = 'RM ' + data.stats.jumlahTertunggak;
+      if (data.registrationPin && document.getElementById('owner-reg-pin')) {
+        document.getElementById('owner-reg-pin').innerText = data.registrationPin;
+      }
 
       renderInboxSection(data.inboxList || []);
       renderAuditLogs(data.recentLogs || []);
@@ -2337,44 +2433,59 @@
       const container = document.getElementById('grid-bilik-owner');
       if (!container) return;
       container.innerHTML = '';
+      const isDark = document.documentElement.classList.contains('dark');
 
       data.bilikList.forEach(b => {
         const isKosong = b.status === 'Kosong';
         const card = document.createElement('div');
 
         let statusText = 'Kosong';
-        let statusColor = '#64748b';
-        let borderColor = 'var(--line)';
+        let statusColor = isDark ? '#94a3b8' : '#64748b';
+        let borderColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.8)';
         let stripClass = 'status-kosong';
         if (!isKosong && b.penyewa && b.bayaranSemasa) {
           const st = (b.bayaranSemasa.status || '').toString().trim().toLowerCase();
-          if (st === 'selesai' || st === 'lunas') { statusText = 'Selesai'; statusColor = '#059669'; borderColor = '#a7f3d0'; stripClass = 'status-selesai'; }
-          else if (st === 'menunggu pengesahan') { statusText = 'Perlu Sahkan'; statusColor = '#b45309'; borderColor = '#fde68a'; stripClass = 'status-pending'; }
-          else { statusText = 'Tertunggak'; statusColor = '#e11d48'; borderColor = '#fecdd3'; stripClass = 'status-tertunggak'; }
+          if (st === 'selesai' || st === 'lunas') {
+            statusText = 'Selesai';
+            statusColor = isDark ? '#34d399' : '#059669';
+            borderColor = isDark ? 'rgba(16,185,129,0.35)' : '#a7f3d0';
+            stripClass = 'status-selesai';
+          } else if (st === 'menunggu pengesahan') {
+            statusText = 'Perlu Sahkan';
+            statusColor = isDark ? '#fbbf24' : '#b45309';
+            borderColor = isDark ? 'rgba(245,158,11,0.38)' : '#fde68a';
+            stripClass = 'status-pending';
+          } else {
+            statusText = 'Tertunggak';
+            statusColor = isDark ? '#fb7185' : '#e11d48';
+            borderColor = isDark ? 'rgba(244,63,94,0.38)' : '#fecdd3';
+            stripClass = 'status-tertunggak';
+          }
         } else if (!isKosong && b.penyewa) {
-          // Berpenghuni tetapi belum mula sewa pada bulan ini — status neutral.
-          statusText = 'Belum Mula'; statusColor = '#94a3b8'; borderColor = 'var(--line)'; stripClass = 'status-kosong';
+          statusText = 'Belum Mula';
+          statusColor = '#94a3b8';
+          borderColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.8)';
+          stripClass = 'status-kosong';
         }
 
         card.className = `room-card ${stripClass} p-3.5 pl-4 rounded-xl transition-all cursor-pointer hover:shadow-md active:scale-[.98]`;
-        card.style.background = 'var(--surface)';
+        card.style.background = isDark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.72)';
         card.style.border = `1px solid ${borderColor}`;
         card.onclick = () => openModal(b.id);
 
         const namaPenyewa = b.penyewa ? b.penyewa.nama : 'Tiada penyewa';
         card.innerHTML = `
           <div class="flex justify-between items-center gap-2">
-            <h3 class="font-extrabold text-slate-900 text-sm truncate">${b.nama}</h3>
-            <span class="text-[10px] font-bold whitespace-nowrap" style="color:${statusColor};">${statusText}</span>
+            <h3 class="font-extrabold text-slate-900 text-sm truncate">${escapeHtml(b.nama)}</h3>
+            <span class="text-[10px] font-bold whitespace-nowrap" style="color:${statusColor};">${escapeHtml(statusText)}</span>
           </div>
-          <p class="text-[11px] text-slate-500 truncate mt-1 ${b.penyewa ? '' : 'italic'}">${namaPenyewa}</p>
+          <p class="text-[11px] text-slate-500 truncate mt-1 ${b.penyewa ? '' : 'italic'}">${escapeHtml(namaPenyewa)}</p>
           <p class="text-[11px] font-bold mt-0.5" style="color: var(--brand);">RM${b.harga}</p>
         `;
         container.appendChild(card);
       });
     }
 
-    // Skeleton loader untuk grid bilik semasa memuatkan data.
     function renderRoomSkeletons(containerId, count = 8) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -2397,7 +2508,6 @@
 
       const count = (inboxList && inboxList.length) || 0;
 
-      // Butang pemicu pada bar alat: tunjuk hanya bila ada resit menunggu.
       if (trigger) {
         trigger.style.display = (count > 0) ? 'inline-flex' : 'none';
       }
@@ -2419,25 +2529,27 @@
         const row = document.createElement('div');
         row.className = "bg-white p-3.5 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
         row.style.border = "1px solid var(--line)";
+        const safeIdPenyewa = escapeHtml(item.idPenyewa);
+        const safeBulan = escapeHtml(item.bulan);
         row.innerHTML = `
           <div class="space-y-1 min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="chip chip-blue">${item.idBilik}</span>
-              <span class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${item.namaPenyewa}</span>
-              <span class="text-[10px] text-slate-400 font-medium">(${item.tarikh})</span>
+              <span class="chip chip-blue">${escapeHtml(item.idBilik)}</span>
+              <span class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${escapeHtml(item.namaPenyewa)}</span>
+              <span class="text-[10px] text-slate-400 font-medium">(${escapeHtml(item.tarikh)})</span>
             </div>
-            <p class="text-[11px] text-slate-600">Bulan <strong>${item.bulan}</strong> • Amaun <strong style="color: var(--brand);">RM ${item.jumlah}</strong></p>
+            <p class="text-[11px] text-slate-600">Bulan <strong>${safeBulan}</strong> • Amaun <strong style="color: var(--brand);">RM ${escapeHtml(item.jumlah)}</strong></p>
           </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
             ${item.resitUrl ? `
-              <a href="${item.resitUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost px-3 py-2 text-xs">
+              <a href="${escapeHtml(item.resitUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost px-3 py-2 text-xs">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka Resit
               </a>
             ` : ''}
-            <button type="button" onclick="quickActionInbox('${item.idPenyewa}', '${item.bulan}', 'Tolak')" class="btn w-auto px-3 py-2 text-xs" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3;">
+            <button type="button" onclick="quickActionInbox('${safeIdPenyewa}', '${safeBulan}', 'Tolak')" class="btn w-auto px-3 py-2 text-xs" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3;">
               <i class="fa-solid fa-xmark"></i> Tolak
             </button>
-            <button type="button" onclick="quickActionInbox('${item.idPenyewa}', '${item.bulan}', 'Sahkan')" class="btn btn-success w-auto px-3.5 py-2 text-xs">
+            <button type="button" onclick="quickActionInbox('${safeIdPenyewa}', '${safeBulan}', 'Sahkan')" class="btn btn-success w-auto px-3.5 py-2 text-xs">
               <i class="fa-solid fa-check"></i> Sahkan
             </button>
           </div>
@@ -2484,11 +2596,11 @@
         const isPemilik = l.peranan.toLowerCase() === 'pemilik';
         tbody.innerHTML += `
           <tr class="row-hover">
-            <td class="px-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">${l.masa}</td>
-            <td class="px-3"><span class="chip ${isPemilik ? 'chip-green' : 'chip-blue'}">${l.peranan}</span></td>
-            <td class="px-3 font-semibold text-slate-800 text-[11px]">${l.nama}</td>
-            <td class="px-3 text-slate-600 text-[11px]">${l.idBilik}</td>
-            <td class="px-3 text-right text-slate-600 text-[11px] font-medium">${l.aktiviti}</td>
+            <td class="px-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">${escapeHtml(l.masa)}</td>
+            <td class="px-3"><span class="chip ${isPemilik ? 'chip-green' : 'chip-blue'}">${escapeHtml(l.peranan)}</span></td>
+            <td class="px-3 font-semibold text-slate-800 text-[11px]">${escapeHtml(l.nama)}</td>
+            <td class="px-3 text-slate-600 text-[11px]">${escapeHtml(l.idBilik)}</td>
+            <td class="px-3 text-right text-slate-600 text-[11px] font-medium">${escapeHtml(l.aktiviti)}</td>
           </tr>
         `;
       });
@@ -2496,18 +2608,18 @@
 
     function historyRowHtml(t) {
       return `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl history-item" style="background:#f8fafc;" data-search="${(t.nama + ' ' + t.idBilik).toLowerCase()}">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl history-item" style="background:#f8fafc;" data-search="${escapeHtml((t.nama + ' ' + t.idBilik).toLowerCase())}">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="chip chip-slate">${t.idBilik}</span>
-              <span class="font-bold text-slate-800 text-xs sm:text-sm truncate">${t.nama}</span>
+              <span class="chip chip-slate">${escapeHtml(t.idBilik)}</span>
+              <span class="font-bold text-slate-800 text-xs sm:text-sm truncate">${escapeHtml(t.nama)}</span>
             </div>
-            <p class="text-[10.5px] text-slate-400 mt-0.5">Masuk ${t.tarikhMasuk} • Keluar ${t.tarikhKeluar}</p>
+            <p class="text-[10.5px] text-slate-400 mt-0.5">Masuk ${escapeHtml(t.tarikhMasuk)} • Keluar ${escapeHtml(t.tarikhKeluar)}</p>
           </div>
           <div class="text-right flex-shrink-0">
             <p class="text-[10.5px] text-slate-500">${t.bilSelesai}/${t.bilBayaran} bayaran</p>
             <p class="text-xs font-extrabold" style="color: var(--brand);">RM ${t.jumlahSelesai}</p>
-            <button type="button" onclick="viewTenantHistory('${t.id}')" class="text-[10.5px] font-bold mt-1" style="color: var(--brand);">Lihat <i class="fa-solid fa-arrow-right text-[9px]"></i></button>
+            <button type="button" onclick="viewTenantHistory('${escapeHtml(t.id)}')" class="text-[10.5px] font-bold mt-1" style="color: var(--brand);">Lihat <i class="fa-solid fa-arrow-right text-[9px]"></i></button>
           </div>
         </div>
       `;
@@ -2545,7 +2657,6 @@
       }
     }
 
-    // A: sejarah penyewa lama dalam modal bilik (dipanggil dari openModal)
     function renderRoomHistory(roomId) {
       const section = document.getElementById('room-history-section');
       const list = document.getElementById('room-history-list');
@@ -2564,10 +2675,10 @@
       list.innerHTML = items.map(t => `
         <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl" style="background:#f8fafc;">
           <div class="min-w-0">
-            <p class="font-bold text-slate-800 text-xs truncate">${t.nama}</p>
-            <p class="text-[10px] text-slate-400">${t.tarikhMasuk} → ${t.tarikhKeluar}</p>
+            <p class="font-bold text-slate-800 text-xs truncate">${escapeHtml(t.nama)}</p>
+            <p class="text-[10px] text-slate-400">${escapeHtml(t.tarikhMasuk)} → ${escapeHtml(t.tarikhKeluar)}</p>
           </div>
-          <button type="button" onclick="viewTenantHistory('${t.id}')" class="btn btn-ghost px-2.5 py-1.5 text-[11px] flex-shrink-0">
+          <button type="button" onclick="viewTenantHistory('${escapeHtml(t.id)}')" class="btn btn-ghost px-2.5 py-1.5 text-[11px] flex-shrink-0">
             <i class="fa-solid fa-clock-rotate-left text-[10px]"></i> ${t.bilBayaran} rekod
           </button>
         </div>
@@ -2579,7 +2690,7 @@
       showLoading("Memuatkan sejarah bayaran...");
 
       try {
-        const res = await apiGet({ action: "getTenantPaymentHistory", idPenyewa: idPenyewa, password: authenticatedPassword });
+        const res = await apiPost({ action: "getTenantPaymentHistory", idPenyewa: idPenyewa, password: authenticatedPassword });
         hideLoading();
         if (!res || !res.success) {
           showToast((res && res.message) || "Gagal memuatkan sejarah.", 'error');
@@ -2609,13 +2720,13 @@
           const st = (p.status || '').toLowerCase();
           const cls = (st === 'selesai' || st === 'lunas') ? 'chip-green' : (st === 'menunggu pengesahan' ? 'chip-amber' : 'chip-rose');
           const resitBtn = (p.resit && p.resit.indexOf('http') === 0)
-            ? `<a href="${p.resit}" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold" style="color: var(--brand);">Buka</a>`
+            ? `<a href="${escapeHtml(p.resit)}" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-bold" style="color: var(--brand);">Buka</a>`
             : `<span class="text-[10.5px] text-slate-300">-</span>`;
           tbody.innerHTML += `
             <tr class="row-hover">
-              <td class="px-3 text-xs font-bold text-slate-800">${p.bulan}</td>
-              <td class="px-3 text-xs text-slate-600">RM ${p.jumlah}</td>
-              <td class="px-3"><span class="chip ${cls}">${p.status}</span></td>
+              <td class="px-3 text-xs font-bold text-slate-800">${escapeHtml(p.bulan)}</td>
+              <td class="px-3 text-xs text-slate-600">RM ${escapeHtml(p.jumlah)}</td>
+              <td class="px-3"><span class="chip ${cls}">${escapeHtml(p.status)}</span></td>
               <td class="px-3 text-right">${resitBtn}</td>
             </tr>
           `;
@@ -2637,8 +2748,6 @@
       `;
     }
 
-    // Mampatkan imej (resize + kualiti) supaya muat naik lancar walaupun gambar telefon besar.
-    // Pulangkan objek { base64, mimeType, filename }; fail bukan-imej dipulangkan asal.
     function compressImageFile(file, maxDim = 1280, quality = 0.7) {
       return new Promise((resolve) => {
         const isImage = file.type && file.type.indexOf('image/') === 0;
@@ -2669,7 +2778,6 @@
             resolve({ base64: dataUrl.split(',')[1], mimeType: outType, filename: file.name.replace(/\.[^.]+$/, '') + '.jpg' });
           };
           img.onerror = () => {
-            // Fallback: hantar asal jika imej gagal diproses.
             resolve({ base64: e.target.result.split(',')[1], mimeType: file.type, filename: file.name });
           };
           img.src = e.target.result;
@@ -2714,7 +2822,7 @@
       const meta = document.createElement('div');
       meta.className = 'min-w-0 flex-1';
       meta.innerHTML = `
-        <p class="text-[11px] font-bold text-slate-800 truncate">${file.name}</p>
+        <p class="text-[11px] font-bold text-slate-800 truncate">${escapeHtml(file.name)}</p>
         <p class="text-[10px] text-slate-400">${sizeKb} KB • ${isImage ? 'Gambar' : 'Dokumen'}</p>
         <p class="text-[10px] font-semibold mt-0.5" style="color:#059669;"><i class="fa-solid fa-circle-check mr-1"></i>Sedia dihantar</p>
       `;
@@ -2742,7 +2850,6 @@
       const btnDelete = document.getElementById('btn-delete-tenant');
       if (fileInput) fileInput.value = '';
 
-      // Pulihkan paparan lalai muat naik resit supaya tidak tinggal markup status bilik sebelumnya
       const uploadWrapper = document.getElementById('upload-receipt-wrapper');
       if (uploadWrapper) uploadWrapper.innerHTML = defaultReceiptUploadMarkup();
 
@@ -2767,7 +2874,6 @@
         const btnToggle = document.getElementById('btn-toggle-pay');
         const btnReject = document.getElementById('btn-reject-pay');
 
-        // Jumlah dipaparkan: utamakan amaun rekod bulan ini, fallback harga bilik.
         const amaunSemasa = (b.bayaranSemasa && b.bayaranSemasa.jumlah) ? b.bayaranSemasa.jumlah : b.harga;
         document.getElementById('modal-pay-amount').innerText = 'RM ' + amaunSemasa;
 
@@ -2784,7 +2890,6 @@
         const isPending = (stLower === 'menunggu pengesahan');
 
         if (belumMula) {
-          // Bulan dipilih sebelum penyewa mula sewa — tiada status bayaran.
           badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600";
           badge.innerText = "BELUM MULA";
           btnReject.classList.add('hidden');
@@ -2794,6 +2899,7 @@
           badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800";
           badge.innerText = "SELESAI";
           btnReject.classList.add('hidden');
+          btnToggle.classList.remove('hidden');
           btnToggle.className = "w-full sm:w-auto px-4 py-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition";
           btnToggle.innerHTML = '<i class="fa-solid fa-rotate-left mr-1"></i> Tukar ke Tertunggak';
           
@@ -2802,7 +2908,7 @@
             uploadWrapper.innerHTML = `
               <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1.5 text-left">
                 <span class="text-[11px] font-bold text-emerald-900 block"><i class="fa-solid fa-file-circle-check mr-1 text-emerald-600"></i> Dokumen Pembayaran Disahkan:</span>
-                <a href="${uploadedUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 underline hover:text-blue-800 py-1">
+                <a href="${escapeHtml(uploadedUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 underline hover:text-blue-800 py-1">
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka Resit / Bukti
                 </a>
               </div>
@@ -2814,6 +2920,7 @@
           badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 animate-pulse";
           badge.innerText = "MENUNGGU PENGESAHAN";
           btnReject.classList.remove('hidden');
+          btnToggle.classList.remove('hidden');
           btnToggle.className = "w-1/2 sm:w-auto px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm flex items-center justify-center gap-1";
           btnToggle.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Sahkan';
           
@@ -2822,7 +2929,7 @@
             uploadWrapper.innerHTML = `
               <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-2 text-left">
                 <span class="text-[11px] font-bold text-amber-900 block"><i class="fa-solid fa-file-image mr-1 text-amber-600"></i> Bukti Resit dari Penyewa:</span>
-                <a href="${uploadedUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 underline hover:text-blue-800 py-1">
+                <a href="${escapeHtml(uploadedUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 underline hover:text-blue-800 py-1">
                   <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Buka Gambar/Resit Penyewa
                 </a>
               </div>
@@ -2835,6 +2942,7 @@
           badge.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800";
           badge.innerText = "TERTUNGGAK";
           btnReject.classList.add('hidden');
+          btnToggle.classList.remove('hidden');
           btnToggle.className = "w-full sm:w-auto px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center justify-center gap-1";
           btnToggle.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Sahkan Bayaran';
           
@@ -2893,11 +3001,17 @@
     function processPaymentAction(actionType) {
       if (!activeModalTenant || !authenticatedPassword) return;
       const b = currentRooms.find(r => r.id === document.getElementById('form-idBilik').value);
+      if (!b) return;
       const rawStatus = (b.bayaranSemasa && b.bayaranSemasa.status ? b.bayaranSemasa.status : 'Tertunggak').toString().trim().toLowerCase();
       
       const fileInput = document.getElementById('owner-receipt-file');
       const file = fileInput ? fileInput.files[0] : null;
       const selectedMonth = document.getElementById('select-bulan').value || currentSelectedMonth;
+
+      if (file && file.size > 5 * 1024 * 1024) {
+        showToast("Saiz fail terlalu besar (maksimum 5MB).", "error");
+        return;
+      }
 
       let newStatus = "Selesai";
 
@@ -3027,8 +3141,6 @@
       }
     }
 
-    // Muat semula penyata penyewa secara senyap (tanpa spinner) supaya status
-    // yang disahkan pemilik terus muncul di portal penyewa.
     async function refreshTenantView(silent = true) {
       if (!currentTenantProfile) return;
       try {
@@ -3053,15 +3165,13 @@
       loadPublicRooms();
       updateSidebarUI();
       updateThemeIcon();
-      // Pastikan skrin pemunggahan tertutup secara automatik
+      renderDuitNowQR();
       setTimeout(hideLoading, 1500);
 
-      // Daftar Service Worker untuk sokongan PWA (offline shell & install)
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       }
 
-      // Auto-refresh status penyewa: bila tab/app kembali aktif & setiap 60 saat.
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           refreshTenantView(true);
