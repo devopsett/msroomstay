@@ -406,7 +406,7 @@
             Penyewa
           </button>
           <button type="button" onclick="switchView('wifi')" id="btn-wifi-desktop" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition">
-            WiFi
+            Info Rumah
           </button>
           <button type="button" onclick="switchView('guide')" id="btn-guide-desktop" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition">
             Panduan
@@ -448,8 +448,8 @@
       <span class="text-[10px] mt-1">Bilik</span>
     </button>
     <button type="button" onclick="switchView('wifi')" id="bnav-wifi" class="flex flex-col items-center justify-center w-full py-1 text-slate-400 font-medium transition">
-      <i class="fa-solid fa-wifi text-base"></i>
-      <span class="text-[10px] mt-1">WiFi</span>
+      <i class="fa-solid fa-circle-info text-base"></i>
+      <span class="text-[10px] mt-1">Info</span>
     </button>
     <button type="button" onclick="switchView('guide')" id="bnav-guide" class="flex flex-col items-center justify-center w-full py-1 text-slate-400 font-medium transition">
       <i class="fa-solid fa-book-open text-base"></i>
@@ -663,45 +663,38 @@
                   <span class="text-[10px] text-blue-100/70 uppercase font-bold block">No. Akaun</span>
                   <span class="font-mono font-extrabold text-base text-white tracking-wider block mt-0.5 select-all">13010007157714</span>
                 </div>
-              </div>
-              <button type="button" onclick="copyToClipboard('13010007157714', 'No. Akaun Bank Muamalat')" class="w-full py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 active:scale-95">
-                <i class="fa-regular fa-copy"></i> Salin No. Akaun
-              </button>
-            </div>
-
-            <div id="duitnow-qr-card" class="bg-white p-4 rounded-xl text-slate-900 flex flex-col items-center justify-center text-center space-y-2.5">
-              <span class="text-[10px] font-extrabold uppercase" style="color: #004ca8;">DuitNow QR</span>
-              <div id="duitnow-qr-box" class="w-36 h-36 sm:w-40 sm:h-40 border border-slate-200 rounded-xl p-2.5 bg-white flex items-center justify-center overflow-hidden"></div>
-              <button type="button" onclick="downloadDuitNowQR()" class="w-full py-2 px-3 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 active:scale-95" style="background: #eef4fc; color: #004ca8; border: 1px solid #d9e7f8;">
-                <i class="fa-solid fa-download"></i> Simpan QR
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="surface p-4 sm:p-5">
-          <h4 class="section-title text-sm mb-3">Penyata Bayaran</h4>
-          <div class="table-wrap overflow-x-auto">
-            <table class="data min-w-[360px]">
-              <thead>
-                <tr>
-                  <th>Bulan</th>
-                  <th>Jumlah</th>
-                  <th>Status</th>
-                  <th class="text-right">Tindakan</th>
-                </tr>
-              </thead>
-              <tbody id="t-bayaran-table"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. TAB WIFI & SAFEBOX -->
+    <!-- 3. TAB INFO RUMAH (ALAMAT, WIFI & SAFEBOX) -->
     <div id="view-wifi" style="display:none;" class="space-y-4 max-w-4xl mx-auto view-enter">
       <div class="space-y-4">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">WiFi & Safebox</h2>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Info Rumah</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Alamat penginapan, sambungan WiFi dan akses peti kunci.</p>
+          </div>
+        </div>
+
+        <!-- Kad Alamat Penginapan -->
+        <div class="surface p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-location-dot text-rose-500"></i>
+              <h3 class="font-bold text-sm text-slate-900">Alamat Penginapan</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="copyToClipboard('885p, Lorong Beringin, Jalan Panji Alam, 21100 Kuala Terengganu, Terengganu', 'Alamat Rumah')" class="btn btn-outline px-3 py-1.5 text-xs">
+                <i class="fa-regular fa-copy"></i> Salin
+              </button>
+              <a href="https://maps.google.com/?q=885p,+Lorong+Beringin,+Jalan+Panji+Alam,+21100+Kuala+Terengganu,+Terengganu" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-3 py-1.5 text-xs">
+                <i class="fa-solid fa-map-location-dot"></i> Peta
+              </a>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl" style="background:#f8fafc;">
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed select-all">
+              885p, Lorong Beringin, Jalan Panji Alam, 21100 Kuala Terengganu, Terengganu
+            </p>
+          </div>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="surface p-4 sm:p-5 space-y-3">
@@ -756,10 +749,11 @@
           <div class="surface p-4 sm:p-5 space-y-2.5">
             <div class="flex items-center gap-3">
               <span class="w-7 h-7 rounded-xl text-white text-xs flex items-center justify-center font-black flex-shrink-0" style="background: var(--brand);">A</span>
-              <h4 class="font-extrabold text-slate-900 text-sm">Menyemak Maklumat Asas (WiFi & Safebox)</h4>
+              <h4 class="font-extrabold text-slate-900 text-sm">Menyemak Maklumat Asas (Alamat, WiFi & Safebox)</h4>
             </div>
-            <p class="text-xs text-slate-600 pl-10">Di menu <strong>WiFi & Safebox</strong>, anda boleh mendapatkan butiran penting rumah dengan pantas:</p>
+            <p class="text-xs text-slate-600 pl-10">Di menu <strong>Info Rumah</strong>, anda boleh mendapatkan butiran penting penginapan dengan pantas (selepas log masuk bilik):</p>
             <ul class="text-xs text-slate-600 space-y-1.5 pl-10">
+              <li class="flex gap-2"><i class="fa-solid fa-location-dot text-slate-400 mt-0.5"></i><span><strong>Alamat Penginapan:</strong> Alamat penuh rumah beserta pautan terus ke Google Maps.</span></li>
               <li class="flex gap-2"><i class="fa-solid fa-wifi text-slate-400 mt-0.5"></i><span><strong>WiFi Rumah:</strong> Nama rangkaian (SSID) dan kata laluan lengkap dengan butang <em>Salin</em>.</span></li>
               <li class="flex gap-2"><i class="fa-solid fa-key text-slate-400 mt-0.5"></i><span><strong>Peti Kunci Pintu (Safebox):</strong> Nombor PIN rasmi untuk mengambil dan memulangkan kunci pintu rumah.</span></li>
             </ul>
@@ -1455,7 +1449,7 @@
         <i class="fa-solid fa-user-circle w-4 text-center"></i> Penyewa
       </button>
       <button type="button" onclick="closeModalDirect('modal-more'); switchView('wifi')" class="btn btn-ghost w-full justify-start px-3.5 py-3 text-xs">
-        <i class="fa-solid fa-wifi w-4 text-center"></i> WiFi & Safebox
+        <i class="fa-solid fa-circle-info w-4 text-center"></i> Info Rumah
       </button>
       <button type="button" onclick="closeModalDirect('modal-more'); switchView('guide')" class="btn btn-ghost w-full justify-start px-3.5 py-3 text-xs">
         <i class="fa-solid fa-book-open w-4 text-center"></i> Panduan
@@ -1871,12 +1865,12 @@
 
       if (btnWifiDesk) {
         btnWifiDesk.innerHTML = wifiLocked
-          ? '<i class="fa-solid fa-lock mr-1 text-[10px] opacity-60"></i> WiFi'
-          : 'WiFi';
+          ? '<i class="fa-solid fa-shield-halved mr-1 text-[10px] opacity-75"></i> Info Rumah'
+          : 'Info Rumah';
       }
       if (bnavWifi) {
         const wIcon = bnavWifi.querySelector('i');
-        if (wIcon) wIcon.className = wifiLocked ? 'fa-solid fa-lock text-base' : 'fa-solid fa-wifi text-base';
+        if (wIcon) wIcon.className = wifiLocked ? 'fa-solid fa-shield-halved text-base' : 'fa-solid fa-circle-info text-base';
       }
 
       if (authenticatedPassword) {
@@ -2386,7 +2380,7 @@
       }
 
       if (view === 'wifi' && !currentTenantProfile && !authenticatedPassword) {
-        showToast('Sila pilih bilik anda dan masukkan No. IC untuk melihat maklumat WiFi & Safebox.', 'warning');
+        showToast('Sila pilih bilik anda dan masukkan No. IC untuk melihat Info Rumah.', 'warning');
         view = 'tenant';
       }
 
