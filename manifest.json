@@ -1,25 +1,25 @@
 {
-  "name": "MSRoomstay",
-  "short_name": "MSRoomstay",
-  "description": "Sistem Pengurusan Bilik Sewa MSRoomstay",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "icons": [
-    {
-      "src": "LogoMSRoomstay.png",
-      "sizes": "1080x1080",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "LogoMSRoomstay.png",
-      "sizes": "1080x1080",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+"name": "MSRoomstay",
+"short_name": "MSRoomstay",
+"description": "Sistem Pengurusan Bilik Sewa MSRoomstay",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#ffffff",
+"theme_color": "#ffffff",
+"icons": [
+{
+"src": "LogoMSRoomstay.png",
+"sizes": "1080x1080",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "LogoMSRoomstay.png",
+"sizes": "1080x1080",
+"type": "image/png",
+"purpose": "maskable"
+}
+]
 }
